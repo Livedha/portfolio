@@ -40,7 +40,7 @@ function App() {
 
   return (
     <>
-      {/* Navigation */}
+    
       <nav className="navbar">
         <a href="#home" className="logo">
           Livedha<span>.</span>
@@ -56,7 +56,7 @@ function App() {
       </nav>
 
       <main>
-        {/* Home Section */}
+        
         <section id="home">
           <p className="eyebrow">WELCOME TO MY PORTFOLIO</p>
 
@@ -81,7 +81,7 @@ function App() {
           </div>
         </section>
 
-        {/* About Section */}
+        
         <section id="about">
           <p className="eyebrow">GET TO KNOW ME</p>
 
@@ -101,7 +101,7 @@ function App() {
           </p>
         </section>
 
-        {/* Skills Section */}
+        
         <section id="skills">
           <p className="eyebrow">WHAT I WORK WITH</p>
 
@@ -118,7 +118,7 @@ function App() {
           </div>
         </section>
 
-        {/* Projects Section */}
+        
         <section id="projects">
           <p className="eyebrow">THINGS I'VE WORKED ON</p>
 
@@ -157,11 +157,11 @@ function App() {
           </div>
         </section>
 
-        {/* Contact Form */}
+        
         <Contact />
       </main>
 
-      {/* Footer */}
+      
       <footer>
         <p>
           © {new Date().getFullYear()} Livedha Shri. Built with
