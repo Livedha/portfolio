@@ -1,0 +1,136 @@
+.contact-section {
+  padding: 80px 7%;
+  background: #0d0d15;
+  color: #f4f4f5;
+  border-bottom: 1px solid #252431;
+}
+
+.contact-container {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.contact-eyebrow {
+  margin-bottom: 8px;
+  color: #b69aff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.contact-container h2 {
+  margin: 0 0 12px;
+  font-size: clamp(32px, 5vw, 46px);
+  line-height: 1.2;
+}
+
+.contact-description {
+  margin-bottom: 30px;
+  color: #a5a5b4;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 30px;
+  border: 1px solid #302b40;
+  border-radius: 18px;
+  background: #13121c;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #e6e0f4;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #393447;
+  border-radius: 10px;
+  background: #0c0b12;
+  color: #f4f4f5;
+  font: inherit;
+  outline: none;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #777487;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #a78bfa;
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+.form-group [aria-invalid="true"] {
+  border-color: #fb7185;
+}
+
+.form-group textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.message-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #9290a2;
+  font-size: 12px;
+}
+
+.error-message {
+  margin: 0;
+  color: #fb7185;
+  font-size: 13px;
+}
+
+.contact-submit {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #a78bfa;
+  color: #151020;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.contact-submit:hover {
+  background: #c4b5fd;
+  transform: translateY(-2px);
+}
+
+.success-message {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #34775a;
+  border-radius: 10px;
+  background: #10251c;
+  color: #86efac;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 55px 6%;
+  }
+
+  .contact-form {
+    padding: 20px;
+  }
+}

@@ -1,190 +1,174 @@
 
-import { useState, useEffect } from "react";
-import ProductCard from "./ProductCard";
-import SkillTag from "./SkillTag";
-import Stopwatch from "./Stopwatch";
-import UserCard from "./UserCard";
+import Contact from "./Contact";
 import "./App.css";
 
-const products = [
-  { id: 1, name: "Mechanical Keyboard", price: 3499, inStock: true },
-  { id: 2, name: "Wireless Mouse", price: 1299, inStock: false },
-  { id: 3, name: "USB-C Hub", price: 1899, inStock: true },
-  { id: 4, name: "Laptop Stand", price: 999, inStock: false },
-];
-
 function App() {
-  const [skills, setSkills] = useState([
+  const skills = [
     "HTML",
     "CSS",
     "JavaScript",
-  ]);
-  const [newSkill, setNewSkill] = useState("");
+    "React",
+    "Tailwind CSS",
+    "Git",
+    "GitHub",
+    "Responsive Design",
+  ];
 
-  function addSkill() {
-    const skill = newSkill.trim();
-
-    if (skill === "") return;
-
-    setSkills((prev) => [...prev, skill]);
-    setNewSkill("");
-  }
-
-  function removeSkill(skillToRemove) {
-    setSkills((prev) =>
-      prev.filter((skill) => skill !== skillToRemove)
-    );
-  }
-
-  
-  const [count, setCount] = useState(0);
-  const [name, setName] = useState("");
-
-  useEffect(() => {
-    document.title = `Clicks: ${count}`;
-    console.log("Count effect ran:", count);
-  }, [count]);
-
-  
-  const [users, setUsers] = useState([]);
-  const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    async function fetchUsers() {
-      try {
-        const response = await fetch(
-          "https://jsonplaceholder.typicode.com/users"
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch users");
-        }
-
-        const data = await response.json();
-        setUsers(data);
-      } catch (err) {
-        setError("Unable to load users. Please try again.");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchUsers();
-  }, []);
-
-  const filteredUsers = users.filter((user) =>
-    user.name.toLowerCase().includes(search.toLowerCase())
-  );
+  const projects = [
+    {
+      number: "01",
+      title: "Portfolio Website",
+      description:
+        "A responsive personal website to introduce myself, showcase my skills, and present my work.",
+      technologies: ["React", "Tailwind CSS"],
+    },
+    {
+      number: "02",
+      title: "E-commerce UI",
+      description:
+        "A clean shopping interface featuring product cards, categories, and a modern layout.",
+      technologies: ["HTML", "CSS", "JavaScript"],
+    },
+    {
+      number: "03",
+      title: "Smart Plant Care",
+      description:
+        "A concept for helping users monitor plant care needs using sensor data and intelligent insights.",
+      technologies: ["React", "IoT", "Python"],
+    },
+  ];
 
   return (
-    <main className="container">
-      <h1>React Practice Exercises</h1>
+    <>
+      {/* Navigation */}
+      <nav className="navbar">
+        <a href="#home" className="logo">
+          Livedha<span>.</span>
+        </a>
 
-      
-      <section>
-        <h2>1. Product Catalog</h2>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
 
-        <div className="grid">
-          {products.map((product) => (
-            <ProductCard
-              key={product.id}
-              name={product.name}
-              price={product.price}
-              inStock={product.inStock}
-            />
-          ))}
-        </div>
-      </section>
+      <main>
+        {/* Home Section */}
+        <section id="home">
+          <p className="eyebrow">WELCOME TO MY PORTFOLIO</p>
 
-      
-      <section>
-        <h2>2. Skill Tag Manager</h2>
+          <h1>
+            Hi, I'm <span>Livedha Shri.</span>
+          </h1>
 
-        <input
-          value={newSkill}
-          onChange={(e) => setNewSkill(e.target.value)}
-          placeholder="Enter a skill"
-          onKeyDown={(e) => {
-            if (e.key === "Enter") addSkill();
-          }}
-        />
-
-        <button onClick={addSkill}>Add Skill</button>
-
-        <div className="skills">
-          {skills.map((skill, index) => (
-            <SkillTag
-              key={`${skill}-${index}`}
-              skill={skill}
-              onRemove={removeSkill}
-            />
-          ))}
-        </div>
-      </section>
-
-      
-      <section>
-        <h2>3. Live Page Title & Greeting</h2>
-
-        <h3>Clicks: {count}</h3>
-
-        <button onClick={() => setCount((prev) => prev + 1)}>
-          +1
-        </button>
-
-        <button onClick={() => setCount(0)}>Reset</button>
-
-        <div>
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Enter your name"
-          />
+          <h2>React Developer in the making</h2>
 
           <p>
-            {name ? `Hello, ${name}!` : "Enter your name above"}
+            I'm learning to build interactive, responsive, and
+            user-friendly web experiences. I enjoy turning ideas
+            into websites and improving my skills one project at
+            a time.
           </p>
-        </div>
-      </section>
 
-      
-      <section>
-        <h2>4. Stopwatch</h2>
-        <Stopwatch />
-      </section>
+          <div className="hero-buttons">
+            <a href="#projects">Explore my work →</a>
+            <a href="#contact" className="secondary-button">
+              Contact me
+            </a>
+          </div>
+        </section>
 
-      
-      <section>
-        <h2>5. Live User Directory</h2>
+        {/* About Section */}
+        <section id="about">
+          <p className="eyebrow">GET TO KNOW ME</p>
 
-        <input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search users by name"
-        />
+          <h2>About Me</h2>
 
-        {loading ? (
-          <p>Loading...</p>
-        ) : error ? (
-          <p>{error}</p>
-        ) : filteredUsers.length === 0 ? (
-          <p>No users found</p>
-        ) : (
-          <div className="grid">
-            {filteredUsers.map((user) => (
-              <UserCard
-                key={user.id}
-                name={user.name}
-                email={user.email}
-                city={user.address.city}
-              />
+          <p>
+            I'm a student and aspiring frontend developer
+            developing my skills in HTML, CSS, JavaScript,
+            and React.
+          </p>
+
+          <p>
+            I'm currently learning how to create reusable
+            components, work with props, and build responsive
+            user interfaces. My goal is to become a confident
+            developer by practising and building real projects.
+          </p>
+        </section>
+
+        {/* Skills Section */}
+        <section id="skills">
+          <p className="eyebrow">WHAT I WORK WITH</p>
+
+          <h2>My Skills</h2>
+
+          <p>
+            Technologies and tools I'm learning and practising.
+          </p>
+
+          <div className="skills-list">
+            {skills.map((skill) => (
+              <span key={skill}>{skill}</span>
             ))}
           </div>
-        )}
-      </section>
-    </main>
+        </section>
+
+        {/* Projects Section */}
+        <section id="projects">
+          <p className="eyebrow">THINGS I'VE WORKED ON</p>
+
+          <h2>Featured Projects</h2>
+
+          <p>
+            A selection of practice projects and ideas from my
+            development journey.
+          </p>
+
+          <div
+            className="project-grid"
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+              gap: "24px",
+            }}
+          >
+            {projects.map((project) => (
+              <div className="project-card" key={project.number}>
+                <div className="project-number">
+                  {project.number}
+                </div>
+
+                <h3>{project.title}</h3>
+
+                <p>{project.description}</p>
+
+                <div className="project-technologies">
+                  {project.technologies.map((technology) => (
+                    <span key={technology}>{technology}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Contact Form */}
+        <Contact />
+      </main>
+
+      {/* Footer */}
+      <footer>
+        <p>
+          © {new Date().getFullYear()} Livedha Shri. Built with
+          React.
+        </p>
+      </footer>
+    </>
   );
 }
 
